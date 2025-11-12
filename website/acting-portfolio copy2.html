@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josh Worster - Actor & Musician</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: #89adcd;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(149, 207, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #476b80cc;
+            z-index: 1025;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            margin-top: -70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('Wyoming-image.jpg');
+            background-size: cover;
+            background-position: 95% center;
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgb(112, 112, 112);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ffffff;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(103, 103, 103, 0.8);
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ffffff;
+        }
+
+        /* Resume Section */
+        .resume-grid {
+            display: grid;
+            gap: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .resume-category h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .pdf-wrapper {
+            width: 100%;
+            height: 60vh; /* adjust for how much vertical space you want */
+            background: #f6f7f9;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .pdf-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* container */
+        .gallery-scroll {
+            display: flex;
+            gap: 16px;
+            padding: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+            scrollbar-width: thin;
+        }
+
+        /* hide scrollbar but keep scrollable — optional */
+        .gallery-scroll::-webkit-scrollbar { height: 8px; }
+        .gallery-scroll::-webkit-scrollbar-track { background: transparent; }
+        .gallery-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.25); border-radius: 4px; }
+
+        /* each card */
+        .gallery-card {
+            flex: 0 0 75%;           /* width of each item (75% of container). Use 60%/300px to change size */
+            max-width: 420px;
+            scroll-snap-align: center;
+            background: rgba(149, 207, 255, 0.95);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+        }
+        /* Inner per-card scroll */
+        .card-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding: 8px;
+            }
+
+        /* Each image fills the card width (one visible at a time) */
+        .card-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            border-radius: 6px;
+            overflow: hidden;
+            min-height: 180px; /* adapt to your card/img-wrap size */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* maintain aspect ratio — modern browsers support aspect-ratio; fallback with padding-bottom if needed */
+        .img-wrap {
+            width: 100%;
+            aspect-ratio: 4 / 3;     /* change to 1/1 for square or 16/9 etc. */
+            position: relative;
+            overflow: hidden;
+            background: #eee;
+        }
+        /* Make each card a consistent ratio (change 4/5 to your desired ratio) */
+        .gallery-card {
+            flex: 0 0 75%;        /* card width (adjust as needed) */
+            max-width: 480px;
+            aspect-ratio: 16 / 12;  /* desired WIDTH / HEIGHT for the whole card */
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        /* The visual area fills remaining height; caption does not affect the card height */
+        .card-visual {
+            flex: 1 1 auto;
+            min-height: 0;       /* allow inner scroll to size correctly */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* If using inner horizontal scroll (.card-scroll), make it fill the visual area */
+        .card-scroll {
+            height: 100%;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Each slide fills the visual area */
+        .card-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+        }
+
+        .card-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* caption fixed size (so it doesn't change card height) */
+        .gallery-caption {
+            padding: 10px 14px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #222;
+            flex: 0 0 auto;      /* caption doesn't grow, keeps card height stable */
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;       /* key: fills the box and crops as needed */
+            display: block;
+        }
+
+        /* caption centered under image */
+        .gallery-caption {
+            padding: 10px 12px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #ffffff;
+        }
+
+        .gallery-item {
+            aspect-ratio: 3/4;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 0.9rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Music Section */
+        .music-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .spotify-link {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2.5rem;
+            background: #1DB954;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .pdf-download {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2.0rem;
+            background: rgba(149, 207, 255, 0.95);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }   
+
+        .spotify-link:hover {
+            background: #1ed760;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info a {
+            color: #ffffff;
+            text-decoration: none;
+            border-bottom: 1px solid #ddd;
+            transition: border-color 0.3s;
+        }
+
+        .contact-info a:hover {
+            border-color: #333;
+        }
+
+        .contact-info p {
+            margin: 1rem 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #999;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            .credit {
+                grid-template-columns: 1fr;
+                gap: 0.3rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#music">Music</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>Josh Worster</h1>
+        <p>Actor & Musician</p>
+    </section>
+
+    <section id="about">
+        <h2>About</h2>
+        <div class="about-content">
+            <p>My name is Josh Worster, I am based in Brewer, Maine, and I attend the University of Maine in Orono, studying Theatre and Psychology. I have been playing guitar, piano, ukuele, and writing music since I was in middle school, and I have been very passionate about performing in all capacities ever since. I also am a self-taught producer, and usually spend my free time recording and mixing the songs that I write, and occassionally for others. I'm an open book, so ask me anything! Looking forward to working with you!</p>
+        </div>
+    </section>
+
+    <section id="resume">
+        <h2>Resume</h2>
+        <div class="resume-preview">
+            <div class="pdf-wrapper">
+                <iframe src="josh-worster-resume.pdf" frameborder="0" title="Resume preview"></iframe>
+            </div>
+            <a href="josh-worster-resume.pdf" class="pdf-download" download target="_blank" rel="noopener noreferrer">Download PDF</a>
+        </div>
+        
+    </section>
+
+    <section id="gallery">
+        <h2>Gallery</h2>
+        
+        <div class="gallery-scroll" tabindex="0">
+            <div class="gallery-card">
+            <div class="card-scroll" tabindex="0" aria-label="Photos from Pirates">
+                <div class="card-slide">
+                <img src="pirate_gun.JPEG" alt="UMaine SPA">
+            </div>
+            <div class="card-slide">
+                <img src="pirate_boat.JPEG" alt="UMaine SPA">
+            </div>
+             <div class="card-slide">
+                <img src="pirate-sword.JPEG" alt="UMaine SPA">
+            </div>
+            </div>
+            <div class="gallery-caption">Pierre in A Pirate's Life for She - UMaine SPA</div>
+            </div>
+
+            <div class="gallery-card">
+            <div class="card-scroll" tabindex="0" aria-label="Photos from B&B">
+                <div class="card-slide">
+                <img src="lumiere.jpg" alt="Some Theatre Company">
+                </div>
+                <div class="card-slide">
+                <img src="lumiere+bab.jpg" alt="Some Theatre Company">
+                </div>
+            <div class="card-slide">
+                <img src="lumiere+belle.jpg" alt="Some Theatre Company">
+                </div>
+                <div class="card-slide">
+                <img src="be our guest.jpg" alt="Some Theatre Company">
+                </div>
+            </div>
+            <div class="gallery-caption">Lumiere in Beauty and the Beast - Some Theatre Company</div>
+            </div>
+
+            <div class="gallery-card">
+            <div class="card-scroll" tabindex="0" aria-label="Photos from Wyoming">
+                <div class="card-slide">
+                <img src="wyoming-dance.jpg" alt="UMaine SPA">
+            </div>
+            <div class="card-slide">
+                <img src="Wyoming-image.jpg" alt="UMaine SPA">
+            </div>
+            </div>
+            <div class="gallery-caption">Hank in Wyoming - UMaine SPA</div>
+            </div>
+
+            <div class="gallery-card">
+            <div class="card-scroll" tabindex="0" aria-label="Photos from Spelling Bee">
+                <div class="card-slide">
+                <img src="spelling-bee.JPG" alt="The Lace Theatre Company">
+            </div>
+            <div class="card-slide">
+                <img src="spelling-bee-log.JPG" alt="The Lace Theatre Company">
+            </div>
+            </div>
+            <div class="gallery-caption">Mitch in 25th Annual Putnam County Spelling Bee - The Lace Theatre Company</div>
+            </div>
+
+             <div class="gallery-card">
+            <div class="card-scroll" tabindex="0" aria-label="Photos from Henry V">
+                <div class="card-slide">
+                <img src="dauphin-1.jpg" alt="Ten Bucks Theatre">
+            </div>
+            <div class="card-slide">
+                <img src="dauphin-2.JPEG" alt="Ten Bucks Theatre">
+            </div>
+             <div class="card-slide">
+                <img src="dauphin-3.JPEG" alt="Ten Bucks Theatre">
+            </div>
+             <div class="card-slide">
+                <img src="dauphin.MOV" alt="Ten Bucks Theatre">
+            </div>
+            </div>
+            <div class="gallery-caption">Dauphin in Henry V - Ten Bucks Theatre</div>
+            </div>
+
+    </section>
+
+    <section id="music">
+        <h2>Music</h2>
+        <div class="music-content">
+            <p>If you are interested in hearing my music, check out my spotify!</p>
+            <a href="https://open.spotify.com/artist/0OrNeO8UV9TlIXXt68mhkM" target="_blank" class="spotify-link">Listen on Spotify</a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <div class="contact-content">
+            <p>Interested in working together? Get in touch.</p>
+            <div class="contact-info">
+                <p><a href="mailto:joshworster12@gmail.com">joshworster12@gmail.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Josh Worster. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
